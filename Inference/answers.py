@@ -1,5 +1,5 @@
 """
-inference/answers.py
+Inference/answers.py
 Created on November 15, 2026
 
 @author: Mahshad Lotfinia
@@ -55,7 +55,7 @@ def dev_render_rows(full: Dict, dataset: str, backbone: str) -> pd.DataFrame:
 
 def _answers_params(cfg: Dict, meta: Dict, dataset: str, images: pd.DataFrame, wordings: Dict) -> Dict:
     from features.extract import _digest
-    from inference.engine import template_kwargs
+    from Inference.engine import template_kwargs
     return {"stage": STAGE, "version": VERSION, "model": meta["model"], "repo": meta["repo"], "revision": meta["revision"], "processor": meta["processor"],
             "processor_kwargs": meta["processor_kwargs"], "template_kwargs": template_kwargs(cfg, meta["model"]), "dataset": dataset,
             "images": _digest(zip(images["case_id"], images["digest"])), "wordings": wordings, "prompts": cfg["prompts"], "parser": cfg["parser"],
@@ -81,7 +81,7 @@ def _current(path: str, ids: List[str], stamp: Dict[str, str]) -> bool:
 def _answer_shard(cfg: Dict, backbone, images: pd.DataFrame, wordings: Dict[str, Dict], label: str) -> Dict[str, np.ndarray]:
     from tqdm import tqdm
     from Inference.gpu_utils import in_halves
-    from inference.engine import question_text
+    from Inference.engine import question_text
     batch, k = int(cfg["inference"]["batch_size"]), int(cfg["inference"]["describe_tokens"])
     findings_ = list(wordings)
     p = np.zeros((len(images), len(findings_)))
@@ -172,7 +172,7 @@ def main_backbone_inputs(cfg_path: str, backbone: str) -> None:
     def backbone_model():
         if "backbone" not in state:
             from Inference.gpu_utils import gpu_device
-            from inference.engine import Backbone
+            from Inference.engine import Backbone
             state["backbone"] = Backbone(cfg, meta, gpu_device(cfg, f"{STAGE} {backbone}"))
         return state["backbone"]
 
@@ -307,7 +307,7 @@ def _evidence_scores(full: Dict, state: Dict, backbone: str, seed: int, rows: pd
 class Answerer:
 
     def __init__(self, cfg: Dict, label: str, device: str):
-        from inference.engine import Backbone
+        from Inference.engine import Backbone
         kind = model_label_kind(cfg, label)
         self.cfg, self.kind = cfg, kind
         self.bb = Backbone(cfg, model_meta(cfg, kind["backbone"]), device)
@@ -355,7 +355,7 @@ def answers_jsonl(cfg: Dict, label: str, task: str, set_name: str) -> str:
 
 def _answer_params(cfg: Dict, label: str, kind: Dict, adapter: Optional[Dict], task: str, set_name: str, questions: pd.DataFrame) -> Dict:
     from features.extract import _digest
-    from inference.engine import template_kwargs
+    from Inference.engine import template_kwargs
     meta = model_meta(cfg, kind["backbone"])
     return {"stage": "answers", "version": ANSWERS_VERSION, "label": label, "repo": meta["repo"], "revision": meta["revision"], "processor": meta["processor"],
             "template_kwargs": template_kwargs(cfg, kind["backbone"]), "adapter": (adapter or {}).get("adapter"), "evidence": (adapter or {}).get("evidence"),
@@ -423,7 +423,7 @@ def read_model_answers(cfg: Dict, label: str, task: str, set_name: str) -> pd.Da
 
 def main_answers(cfg_path: str, label: str, further: bool = False, new_externals: bool = False, extra: bool = False) -> None:
     from config.serde import read_config
-    from inference.tasks import extra_tasks, task_questions, task_units
+    from Inference.tasks import extra_tasks, task_questions, task_units
     full = read_config(cfg_path)
     cfg = full[PROJECT]
     kind = model_label_kind(cfg, label)

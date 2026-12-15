@@ -223,7 +223,7 @@ def check_inputs(cfg: Dict) -> Tuple[pd.DataFrame, pd.DataFrame]:
 
 
 def _case_set_files(cfg: Dict) -> List[Dict]:
-    from inference.tasks import mimic_path
+    from Inference.tasks import mimic_path
     inp, rows = cfg["inputs"], []
     lists = []
     if os.path.exists(inp["indication_case_set"]):

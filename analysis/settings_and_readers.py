@@ -51,7 +51,7 @@ def _settings(cfg: Dict, rows: List[Dict], missing: List[str]) -> None:
 
 
 def reader_answers(cfg: Dict, label: str) -> Optional[pd.DataFrame]:
-    from inference.answers import read_model_answers
+    from Inference.answers import read_model_answers
     try:
         return read_model_answers(cfg, label, "readers", "reader_set").set_index("qid").sort_index()
     except MissingInput:

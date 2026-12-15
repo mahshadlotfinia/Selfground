@@ -1,5 +1,5 @@
 """
-inference/tasks.py
+Inference/tasks.py
 Created on November 15, 2026
 
 @author: Mahshad Lotfinia
@@ -64,7 +64,7 @@ def _wording(r) -> Dict[str, str]:
 
 
 def question_set_rows(full: Dict, task: str, set_name: str) -> List[Dict]:
-    from inference.engine import question_text, referral_text
+    from Inference.engine import question_text, referral_text
     cfg = full[PROJECT]
     q = read_manifest(cfg, set_name)
     paths = _render_paths(full, set_name)
@@ -107,7 +107,7 @@ def mimic_path(cfg: Dict, image_key: str) -> str:
 
 def indication_rows(cfg: Dict) -> List[Dict]:
     from data_loader.indication_cases import analyzed_indication_cases
-    from inference.engine import question_text
+    from Inference.engine import question_text
     a = cfg["answers"]
     rows = []
     for c in analyzed_indication_cases(cfg).itertuples(index=False):
@@ -146,7 +146,7 @@ def reader_rows(cfg: Dict) -> List[Dict]:
 
 def new_external_rows(cfg: Dict, set_name: str) -> List[Dict]:
     from data_loader.downloads import read_new_manifest
-    from inference.engine import question_text
+    from Inference.engine import question_text
     q = read_new_manifest(cfg, set_name)
     return [_row(r.question_id, "new_external", set_name, r.finding, int(r.label), r.image_path, f"{r.dataset}@{int(r.input_size)}@{r.render}", question_text(cfg, _wording(r)),
                  "p_yes", case=r.case_id) for r in q.itertuples(index=False)]

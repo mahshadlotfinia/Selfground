@@ -655,7 +655,7 @@ def write_csv_if_changed(df: pd.DataFrame, path: str) -> bool:
 
 
 PROJECT = "Selfground"
-CODE_DIRS = ("analysis", "config", "data_loader", "features", "heads", "inference", "Inference", "models", "training")
+CODE_DIRS = ("analysis", "config", "data_loader", "features", "heads", "Inference", "models", "training")
 
 
 def _code_digest() -> str:

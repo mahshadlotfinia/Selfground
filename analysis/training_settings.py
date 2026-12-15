@@ -62,7 +62,7 @@ def main_training_settings(cfg_path: str) -> None:
                               "p_raw": es.auroc_perm_p(c_p, [frozen_p], fs, None, key)}]
                 if kind == "main":
                     rows += _swap_rows(cfg, es, b, c, ident, missing)
-    from inference.tasks import extra_tasks
+    from Inference.tasks import extra_tasks
     task_rows = []
     for b in cfg["training"]["comparison_backbones"]:
         for c, tasks in extra_tasks(cfg).items():

@@ -135,7 +135,7 @@ def _comprehension(cfg: Dict, es: EvalSet, b: str, rows: List[Dict], missing: Li
 
 
 def indication_pairs(cfg: Dict, label: str) -> Optional[pd.DataFrame]:
-    from inference.answers import read_model_answers
+    from Inference.answers import read_model_answers
     try:
         a = read_model_answers(cfg, label, "indications", "mimic")
     except MissingInput:

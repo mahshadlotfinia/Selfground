@@ -17,7 +17,7 @@ from data_loader.dev_sets import _skipping, read_sample
 from data_loader.sets import dev_datasets, taught_on
 from features.extract import features_npz
 from heads.kernel_logreg import FitFailure, answer_logit, fit_kernel, fit_primal, group_folds, out_of_fold
-from inference.answers import read_dev_answers
+from Inference.answers import read_dev_answers
 from Inference.resume_utils import MissingInput, append_status, read_build_params, run_build_unit, run_build_units, status_path, write_csv_atomic, write_npz_atomic
 from training.runs import enumerate_runs, run_dir, setting_spec
 

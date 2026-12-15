@@ -69,7 +69,7 @@ def _untaught(cfg: Dict, es: EvalSet, b: str, rows: List[Dict], missing: List[st
 
 
 def benchmark_correct(cfg: Dict, a: pd.DataFrame) -> np.ndarray:
-    from inference.parser import parse_option
+    from Inference.parser import parse_option
     out = []
     for p, ans, ref, lab in zip(a["p_yes"], a["answer"], a["reference"], a["label"]):
         if p is not None and pd.notna(p):
@@ -80,7 +80,7 @@ def benchmark_correct(cfg: Dict, a: pd.DataFrame) -> np.ndarray:
 
 
 def option_named(cfg: Dict, a: pd.DataFrame) -> np.ndarray:
-    from inference.parser import parse_option
+    from Inference.parser import parse_option
     return np.array([np.nan if p is not None and pd.notna(p) else float(parse_option(ans, json.loads(ref)["options"], cfg["parser"]) >= 0)
                      for p, ans, ref in zip(a["p_yes"], a["answer"], a["reference"])])
 
@@ -94,7 +94,7 @@ class Benchmark:
         self.g = GroupedRows(q["group_id"].astype(str).to_numpy())
 
     def answers(self, label: str) -> Optional[pd.DataFrame]:
-        from inference.answers import read_model_answers
+        from Inference.answers import read_model_answers
         try:
             return read_model_answers(self.cfg, label, "benchmarks", self.bench).set_index("qid").loc[self.q.index].reset_index()
         except MissingInput:

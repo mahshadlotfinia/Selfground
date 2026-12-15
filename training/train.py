@@ -17,7 +17,7 @@ import pandas as pd
 
 from data_loader.dev_renders import read_dev_renders
 from data_loader.sets import dev_datasets, taught_on
-from inference.answers import finding_wording, read_dev_answers
+from Inference.answers import finding_wording, read_dev_answers
 from Inference.resume_utils import MissingInput, append_status, check_build_params, digest_file, read_build_params, run_build_unit, run_build_units, status_path, write_json_atomic
 from training.runs import parse_run, run_dir, setting_spec
 from training.teacher import items_csv, read_teacher
@@ -124,7 +124,7 @@ class Trainer:
         self.seconds_before, self._started = 0.0, None
 
     def _text(self, row) -> str:
-        from inference.engine import question_text, referral_text
+        from Inference.engine import question_text, referral_text
         w = self._wording(row["modality"], row["finding"])
         before = {"none": "", "same": referral_text(self.cfg, w["display"])}.get(row["text"]) if row["text"] != "other" else \
             referral_text(self.cfg, self._wording(row["modality"], row["other_finding"])["display"])
@@ -170,7 +170,7 @@ class Trainer:
 
     def _answer_loss(self, rows: List):
         import torch
-        from inference.engine import target_sentence
+        from Inference.engine import target_sentence
         texts, responses = [self._text(r) for r in rows], []
         for r in rows:
             if r["request"] == "sentence":
@@ -370,7 +370,7 @@ def main_train_run(cfg_path: str, run_id: str, stop_after: Optional[int] = None)
 
     def build() -> None:
         from Inference.gpu_utils import gpu_device
-        from inference.engine import Backbone
+        from Inference.engine import Backbone
         from models.vision_tokens import model_meta
         items = pd.read_csv(items_csv(cfg, run_id), low_memory=False, keep_default_na=False, dtype={"case_id": str, "finding": str, "other_finding": str})
         items["describe"] = items["describe"].astype(str).str.lower() == "true"

@@ -1,5 +1,5 @@
 """
-inference/parser.py
+Inference/parser.py
 Created on November 15, 2026
 
 @author: Mahshad Lotfinia

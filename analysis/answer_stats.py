@@ -47,8 +47,8 @@ def answer_inputs(cfg: Dict) -> List[str]:
     from data_loader.downloads import new_manifest_csv
     from data_loader.source_inputs import benchmark_sets, run_jsonl
     from features.extract import features_npz
-    from inference.answers import model_label_kind, answers_jsonl
-    from inference.tasks import extra_tasks, task_units
+    from Inference.answers import model_label_kind, answers_jsonl
+    from Inference.tasks import extra_tasks, task_units
     from training.teacher import teacher_npz
     files: List[str] = []
     extra = extra_tasks(cfg)
@@ -157,7 +157,7 @@ class EvalSet(GroupedRows):
         return [f for f in fs if which is None or f in which]
 
     def answers(self, label: str, task: Optional[str] = None) -> Optional[pd.DataFrame]:
-        from inference.answers import read_model_answers
+        from Inference.answers import read_model_answers
         key = (label, task or self.task)
         if key not in self._answers:
             try:

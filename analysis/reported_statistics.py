@@ -18,7 +18,7 @@ from data_loader.downloads import new_manifest_csv
 from data_loader.sets import modality_sets
 from data_loader.source_inputs import external_sets, read_answers, read_manifest, read_partition
 from Inference.stats_utils import auroc
-from inference.tasks import benchmark_rows, indication_rows, reader_rows
+from Inference.tasks import benchmark_rows, indication_rows, reader_rows
 from analysis.settings_and_readers import reader_kept
 from Inference.resume_utils import write_csv_if_changed
 from models.panel import read_facts
