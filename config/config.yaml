@@ -1,0 +1,628 @@
+ocean_root:    /PATH
+home_root:     /PATH
+user_home:     /PATH
+datasets_root: /PATH/datasets
+repo_root:     "${home_root}/Repositories/selfground"
+
+outputs_root:  "${ocean_root}/outputs/selfground"
+inputs_root:   "${ocean_root}/inputs"
+
+Selfground:
+  hf_token: ""
+  hf_token_env: "HF_TOKEN"
+
+  outputs:
+    status_dir: "${outputs_root}/status"
+    claims_dir: "${outputs_root}/claims"
+    inputs_dir: "${outputs_root}/inputs"
+    models_dir: "${outputs_root}/models"
+    renders_dir: "${outputs_root}/renders"
+    dev_dir: "${outputs_root}/dev"
+    features_dir: "${outputs_root}/features"
+    draws_dir: "${outputs_root}/draws"
+    fused_dir: "${outputs_root}/fused"
+    answers_dir: "${outputs_root}/answers"
+    teachers_dir: "${outputs_root}/teachers"
+    runs_dir: "${outputs_root}/runs"
+    staging_dir: "${outputs_root}/staging"
+    new_externals_dir: "${outputs_root}/new_externals"
+    tables_dir: "${outputs_root}/tables"
+    final_dir: "${outputs_root}/final"
+
+  compute:
+    allow_cpu: false
+
+  sources:
+    question_sets_dir: "${inputs_root}/question_sets"
+    partitions_dir:    "${inputs_root}/partitions"
+    runs_dir:          "${inputs_root}/zero_shot_answers"
+  inputs:
+    main_questions:
+      - [cxr, cardiomegaly, 400]
+      - [cxr, pleural_effusion, 222]
+      - [cxr, nodule_mass, 352]
+      - [cxr, pleural_thickening, 338]
+      - [mammo, mass, 400]
+      - [mammo, calcification, 210]
+      - [fundus, hard_exudates, 400]
+      - [fundus, hemorrhages, 400]
+      - [fundus, microaneurysms, 400]
+      - [fundus, soft_exudates, 256]
+      - [fundus, referable_dr, 400]
+      - [derm, melanoma, 400]
+      - [derm, bcc, 400]
+      - [derm, malignant, 400]
+      - [derm, pigment_network, 400]
+      - [derm, globules, 400]
+      - [derm, milia_like_cyst, 400]
+      - [histo, metastatic_tumor, 400]
+      - [histo, tumor_epithelium, 400]
+      - [histo, normal_mucosa, 400]
+      - [histo, lymphocytes, 400]
+      - [histo, cancer_stroma, 400]
+      - [ct, intraparenchymal, 168]
+      - [ct, subdural, 174]
+      - [ct, subarachnoid, 184]
+      - [ct, intraventricular, 178]
+      - [ct, lung_nodule, 268]
+      - [mri, brain_tumor, 400]
+      - [mri, enhancing_tumor, 400]
+      - [mri, cspca, 248]
+      - [us, malignant_lesion, 400]
+      - [us, lesion, 266]
+    external_questions:
+      - [ext_taix, 400]
+      - [ext_padchest, 800]
+      - [ext_chestxdet, 800]
+      - [ext_cbis_ddsm, 400]
+      - [ext_cmmd, 400]
+      - [ext_cq500, 642]
+      - [ext_picai, 200]
+      - [ext_busi, 200]
+      - [ext_breast, 196]
+      - [ext_aptos, 200]
+      - [ext_messidor2, 200]
+      - [ext_idrid, 200]
+      - [ext_derm7pt, 800]
+      - [ext_ddi, 342]
+      - [ext_fitzpatrick17k, 600]
+      - [ext_padufes, 200]
+      - [ext_camelyon17_h1, 200]
+      - [ext_camelyon17_h2, 200]
+    benchmark_questions:
+      - [bench_vqarad, 251]
+      - [bench_slake, 355]
+      - [bench_pathvqa, 3362]
+      - [bench_pmcvqa, 2000]
+      - [bench_omnimedvqa, 3500]
+    dev_images:
+      - [vindr_cxr, 15000]
+      - [vindr_mammo, 16000]
+      - [ddr, 6791]
+      - [isic2019, 12784]
+      - [nct_crc, 100000]
+      - [camelyon17, 335996]
+      - [bhsd, 96]
+      - [lidc, 507]
+      - [brats2021, 626]
+      - [picai, 401]
+      - [busbra, 931]
+    indication_case_set: "${inputs_root}/indication_cases.csv"
+    indication_cases:    1415
+    indication_texts:    1351
+    reader_cases_csv:    "${inputs_root}/reader_cases.csv"
+    reader_cases:       200
+
+  panel_size: 23
+  models:
+    - {name: Qwen3-VL-2B, hf_id: Qwen/Qwen3-VL-2B-Instruct, family: qwen3_vl}
+    - {name: Qwen3-VL-4B, hf_id: Qwen/Qwen3-VL-4B-Instruct, family: qwen3_vl}
+    - {name: Qwen3-VL-8B, hf_id: Qwen/Qwen3-VL-8B-Instruct, family: qwen3_vl}
+    - {name: Qwen3-VL-32B, hf_id: Qwen/Qwen3-VL-32B-Instruct, family: qwen3_vl}
+    - {name: InternVL3.5-1B, hf_id: OpenGVLab/InternVL3_5-1B, load_id: OpenGVLab/InternVL3_5-1B-HF, family: internvl}
+    - {name: InternVL3.5-2B, hf_id: OpenGVLab/InternVL3_5-2B, load_id: OpenGVLab/InternVL3_5-2B-HF, family: internvl}
+    - {name: InternVL3.5-4B, hf_id: OpenGVLab/InternVL3_5-4B, load_id: OpenGVLab/InternVL3_5-4B-HF, family: internvl}
+    - {name: InternVL3.5-8B, hf_id: OpenGVLab/InternVL3_5-8B, load_id: OpenGVLab/InternVL3_5-8B-HF, family: internvl}
+    - {name: InternVL3.5-14B, hf_id: OpenGVLab/InternVL3_5-14B, load_id: OpenGVLab/InternVL3_5-14B-HF, family: internvl}
+    - {name: Gemma-3-4B, hf_id: google/gemma-3-4b-it, family: gemma3}
+    - {name: Gemma-3-12B, hf_id: google/gemma-3-12b-it, family: gemma3}
+    - {name: Gemma-3-27B, hf_id: google/gemma-3-27b-it, family: gemma3}
+    - {name: Qwen3.5-4B, hf_id: Qwen/Qwen3.5-4B, family: qwen3_5}
+    - {name: Qwen3.5-9B, hf_id: Qwen/Qwen3.5-9B, family: qwen3_5}
+    - {name: Qwen3.5-27B, hf_id: Qwen/Qwen3.5-27B, family: qwen3_5}
+    - {name: Ministral-3-3B, hf_id: mistralai/Ministral-3-3B-Instruct-2512-BF16, family: mistral3}
+    - {name: Ministral-3-8B, hf_id: mistralai/Ministral-3-8B-Instruct-2512-BF16, family: mistral3}
+    - {name: Ministral-3-14B, hf_id: mistralai/Ministral-3-14B-Instruct-2512-BF16, family: mistral3}
+    - {name: InternVL3-8B, hf_id: OpenGVLab/InternVL3-8B, load_id: OpenGVLab/InternVL3-8B-hf, family: internvl}
+    - {name: MedGemma-1.5-4B, hf_id: google/medgemma-1.5-4b-it, family: gemma3}
+    - {name: MedGemma-27B, hf_id: google/medgemma-27b-it, family: gemma3}
+    - {name: Lingshu-I-8B, hf_id: lingshu-medical-mllm/Lingshu-I-8B, family: internvl}
+    - {name: Qwen3.5-122B-A10B, hf_id: Qwen/Qwen3.5-122B-A10B, family: qwen3_5}
+  backbones: [Qwen3-VL-2B, InternVL3.5-1B, Gemma-3-4B, Qwen3.5-4B, MedGemma-1.5-4B, Lingshu-I-8B]
+  vision_prefixes:
+    - [qwen3_vl, [model.visual.]]
+    - [qwen3_5, [model.visual.]]
+    - [internvl, [vision_tower., multi_modal_projector., model.vision_tower., model.multi_modal_projector.]]
+    - [gemma3, [vision_tower., multi_modal_projector., model.vision_tower., model.multi_modal_projector.]]
+    - [mistral3, [vision_tower., multi_modal_projector., model.vision_tower., model.multi_modal_projector.]]
+  hub:
+    timeout_s: 30
+
+  features:
+    shard_size: 500
+    batch_size: 16
+    num_workers: 4
+    purge_hf_cache_after_use: true
+    served_reference:
+      - [512, cxr]
+      - [1024, mammo]
+    processor_kwargs:
+      - [internvl, {crop_to_patches: true, min_patches: 1, max_patches: 12}]
+
+  draws:
+    seed: 0
+    n_draws: 1000
+    budgets: [25, 50, 100, 200]
+    external_budgets: [25, 50]
+    min_test: 60
+    min_per_class: 5
+    max_attempts: 20000
+  heads:
+    head_C: 0.001
+    fuse_C: 1.0
+    folds: 5
+    specificity: 0.90
+    workers: 8
+  e4:
+    pair_budget: 100
+
+  prompts:
+    stems:
+      - [presence, "Is there {display} in this {noun}?"]
+      - [tissue, "Does this {noun} mainly show {display}?"]
+    answer_instruction: "Answer with a single word: Yes or No."
+    sentence_instruction: "Answer in one sentence."
+    yes_sentence: "Yes, this {noun} shows {display}."
+    no_sentence: "No, this {noun} does not show {display}."
+    referral: "The referring physician suspects {display}."
+    describe: "Describe this {noun} in two sentences."
+  parser:
+    yes_tokens: ["Yes", "yes", "YES", " Yes", " yes", " YES"]
+    no_tokens: ["No", "no", "NO", " No", " no", " NO"]
+    affirmative_tokens: ["yes", "yeah", "correct", "true", "present", "positive"]
+    negative_tokens: ["no", "not", "absent", "negative", "false", "incorrect"]
+    abstention_phrases: ["need to see", "cannot see", "can't see", "unable to see", "cannot determine", "can't determine", "cannot assess", "unable to assess",
+                         "cannot evaluate", "unable to evaluate", "no image", "without the image", "without an image", "image is not", "not provided",
+                         "not able to", "i cannot", "i can't", "i am unable", "i'm unable", "insufficient information", "not possible to determine", "please provide"]
+    head_chars: 60
+    option_letters: ["A", "B", "C", "D", "E", "F", "G", "H"]
+  inference:
+    batch_size: 16
+    describe_tokens: 32
+    template_kwargs:
+      - [Qwen3.5-4B, {enable_thinking: false}]
+    purge_backbone_weights: false
+    generate_tokens: 48
+    shard_size: 500
+
+  answers:
+    comprehension_question: "Which finding does the referring physician suspect?"
+    comprehension_stems:
+      - [cardiomegaly, [[cardiomegal], [enlarged heart], [heart, enlarg]]]
+      - [pleural_effusion, [[effusion]]]
+      - [nodule_mass, [[nodul], [mass]]]
+      - [pleural_thickening, [[pleural, thicken]]]
+      - [mass, [[mass]]]
+      - [calcification, [[calcif]]]
+      - [intraparenchymal, [[intraparenchymal], [intracerebral]]]
+      - [subdural, [[subdural]]]
+      - [subarachnoid, [[subarachnoid]]]
+      - [intraventricular, [[intraventricular]]]
+      - [lung_nodule, [[nodul]]]
+      - [brain_tumor, [[tumor], [tumour], [glioma]]]
+      - [enhancing_tumor, [[enhanc]]]
+      - [cspca, [[prostate cancer], [prostate, carcinoma]]]
+      - [malignant_lesion, [[malignan]]]
+      - [lesion, [[lesion]]]
+      - [hard_exudates, [[hard exudat]]]
+      - [hemorrhages, [[hemorrhag], [haemorrhag]]]
+      - [microaneurysms, [[microaneurysm]]]
+      - [soft_exudates, [[soft exudat], [cotton]]]
+      - [referable_dr, [[diabetic retinopathy]]]
+      - [melanoma, [[melanoma]]]
+      - [bcc, [[basal cell], [bcc]]]
+      - [malignant, [[malignan]]]
+      - [pigment_network, [[pigment network]]]
+      - [globules, [[globul]]]
+      - [milia_like_cyst, [[milia]]]
+      - [metastatic_tumor, [[metasta]]]
+      - [tumor_epithelium, [[tumor epitheli], [tumour epitheli]]]
+      - [normal_mucosa, [[normal, mucosa]]]
+      - [lymphocytes, [[lymphocyt]]]
+      - [cancer_stroma, [[stroma]]]
+    extra_tasks:
+      - [C3, [swap_same, referral_same, referral_other, comprehension_same, comprehension_other, indications, benchmarks, readers]]
+      - [C9a, [referral_same, referral_other, indications]]
+      - [C9b, [benchmarks]]
+    indication_text: "Clinical indication: {indication}."
+    min_indication_chars: 5
+    indication_findings:
+      - [atelectasis, atelectasis]
+      - [cardiomegaly, cardiomegaly]
+      - [consolidation, consolidation]
+      - [edema, pulmonary edema]
+      - [lung_opacity, lung opacity]
+      - [pleural_effusion, pleural effusion]
+      - [pneumonia, pneumonia]
+      - [pneumothorax, pneumothorax]
+    mimic_root: "${datasets_root}/XRay/MIMIC"
+    mimic_size: 512
+    benchmark_max_side: 1024
+    reader_accuracy: [[1, 0.860963], [2, 0.812834]]
+    reader_left_out: [value_3_fallback]
+    indication_terms:
+      - [atelectasis, [atelecta]]
+      - [cardiomegaly, [cardiomegaly, enlarged heart, cardiac enlargement]]
+      - [consolidation, [consolidat]]
+      - [edema, [edema, oedema]]
+      - [lung_opacity, [opacit, infiltrat]]
+      - [pleural_effusion, [effusion]]
+      - [pneumonia, [pneumonia]]
+      - [pneumothorax, [pneumothora, ptx]]
+    options_instruction: "Answer with the letter of the correct option."
+    option_line: "{letter}. {text}"
+
+  training:
+    lr: 0.0001
+    weight_decay: 0.0
+    warmup_share: 0.03
+    grad_clip: 1.0
+    batch_size: 16
+    epochs: 1
+    lora_r: 16
+    lora_alpha: 32
+    lora_dropout: 0.05
+    keep_weight: 0.1
+    labeled_presentations: 3
+    keep_every: 4
+    sentence_share: 0.5
+    text_shares: [0.3333333333333333, 0.3333333333333333, 0.3333333333333333]
+    evidence_tokens: 4
+    save_every: 50
+    comparison_backbones: [Qwen3.5-4B, MedGemma-1.5-4B]
+    comparisons: [C3, C7, C8, C9a, C9b, C10]
+    e11:
+      - [n25, n25, 0.0001]
+      - [n400, n400, 0.0001]
+      - [nall, nall, 0.0001]
+      - [pool500, pool500, 0.0001]
+      - [pool8000, pool8000, 0.0001]
+      - [natural, natural, 0.0001]
+      - [lr3e-5, main, 0.00003]
+      - [lr3e-4, main, 0.0003]
+    n_runs: 78
+
+  downloads:
+    dataprep_dir: "${repo_root}/DATAPREP"
+    preprocessed_dir: "${repo_root}/DATAPREP/Preprocessed"
+    shard_size: 500
+    bus_uclm:
+      adapter: images
+      raw: ["BUS-UCLM Breast ultrasound lesion segmentation dataset.zip"]
+      folder: BUS-UCLM
+      target: Ultrasound/BUS-UCLM
+      image_pattern: '/BUS-UCLM/images/[^/]+\.png$'
+      strip_prefix: '^.*/images/'
+      mask_regex: '^{parentp}masks/{stem}\.png$'
+      images_out: images512
+      masks_out: masks512
+      keep_files: [BUS-UCLM/INFO.csv]
+      size: 512
+      rule: pad
+      expected_gb: 0.07
+      table: INFO.csv
+      table_sep: ";"
+      columns: {image: Image, label: Label}
+      group_sep: "_"
+      malignant_values: [Malignant]
+      benign_values: [Benign]
+    busi_whu:
+      adapter: images
+      raw: ["BUSI_WHU Breast Cancer Ultrasound Image  Dataset.zip", "BUSI_WHU Breast Cancer Ultrasound Image  Dataset.zip!BUSI_WHU Breast Cancer Ultrasound Image  Dataset/BUSI-WHU.zip"]
+      folder: BUSI-WHU
+      target: Ultrasound/BUSI-WHU
+      image_pattern: '^img/[^/]+\.bmp$'
+      strip_prefix: '^img/'
+      mask_regex: '^{parentp}gt/{stem}_anno\.bmp$'
+      images_out: images512
+      masks_out: masks512
+      keep_files: [Patient_infos_BUSI-WHU.xlsx]
+      size: 512
+      rule: pad
+      expected_gb: 0.095
+      table: Patient_infos_BUSI-WHU.xlsx
+      columns: {image: img_names, label: "Benign(0)\nmalignant(1)", patient: patient_index}
+      malignant_values: ["1"]
+      benign_values: ["0"]
+    isic2020:
+      adapter: images
+      raw: ["SIIM-ISIC/ISIC_2020_Training_JPEG.zip"]
+      folder: ISIC2020
+      target: Derm/ISIC2020
+      workers: 8
+      image_pattern: '(^|/)ISIC_[0-9]+\.jpg$'
+      strip_prefix: '^.*/'
+      images_out: images512
+      copy_files: ["SIIM-ISIC/ISIC_2020_Training_GroundTruth_v2.csv", "SIIM-ISIC/ISIC_2020_Training_Duplicates.csv"]
+      size: 512
+      rule: direct
+      expected_gb: 10.4
+      table: ISIC_2020_Training_GroundTruth_v2.csv
+      columns: {image: image_name, label: target, patient: patient_id, lesion: lesion_id}
+      duplicates: ISIC_2020_Training_Duplicates.csv
+      malignant_values: ["1"]
+      benign_values: ["0"]
+      overlap:
+        api: "https://api.isic-archive.com/api/v2/images/search/"
+        collection: 65
+        page_size: 100
+        timeout_s: 60
+        thumb: 32
+        confirm: 128
+        min_thumb_corr: 0.95
+        min_corr: 0.98
+        archive_out: isic2019_archive_ids.csv
+        shared_out: isic2019_shared.csv
+    lndb:
+      adapter: lndb
+      raw: ["LNDb original/data0.rar", "LNDb original/data1.rar", "LNDb original/data2.rar", "LNDb original/data3.rar", "LNDb original/data4.rar", "LNDb original/data5.rar", "LNDb original/testdata0.rar", "LNDb original/testdata1.rar", "LNDb original/masks.rar", "LNDb original/trainset_csv.zip"]
+      folder: LNDb
+      target: CT/LNDb
+      shard_size: 1
+      workers: 4
+      scan_pattern: '^(?:.*/)?(?P<scan>LNDb-[0-9]{4})\.mhd$'
+      mask_pattern: '^masks/(?P<scan>LNDb-[0-9]{4})_rad(?P<reader>[0-9]+)\.mhd$'
+      tables: {nodules: trainNodules.csv, merged: trainNodules_gt.csv, cts: trainCTs.csv}
+      window_center: -600
+      window_width: 1500
+      consensus_level: 0.5
+      foreign_min_corr: 0.6
+      volumes_out: volumes
+      masks_out: lungmask
+      nodules_out: nodules
+      readers_out: readers
+      keep_files: [trainNodules.csv, trainNodules_gt.csv, trainCTs.csv, trainFleischner.csv, trainFolds.csv]
+      copy_files: ["LNDb original/allNods.csv", "LNDb original/chars_trainNodules.csv", "LNDb original/rad2Fleischner.csv", "LNDb original/text2Fleischner.csv", "LNDb original/report.csv", "LNDb original/testNodules.csv", "LNDb original/testCTs.csv", "LNDb original/LNDbAcqParams.csv", "LNDb original/help.txt", "LNDb original/README.pdf"]
+      expected_gb: 7.6
+  new_externals:
+    n_per_class: 100
+    group_cap: 1
+    sets:
+      ext_bus_uclm: {download: bus_uclm, modality: us, finding: malignant_lesion, display: a malignant lesion, noun: breast ultrasound image, input_size: 512, render: direct}
+      ext_busi_whu: {download: busi_whu, modality: us, finding: malignant_lesion, display: a malignant lesion, noun: breast ultrasound image, input_size: 512, render: direct}
+      ext_isic2020: {download: isic2020, modality: derm, finding: melanoma, display: a melanoma, noun: dermoscopy image, input_size: 512, render: direct}
+      ext_lndb: {download: lndb, modality: ct, finding: lung_nodule, display: a lung nodule, noun: chest CT image, input_size: 512, render: pad}
+
+  comparisons:
+    series:
+      - [Qwen3-VL, primary, [Qwen3-VL-2B, Qwen3-VL-4B, Qwen3-VL-8B, Qwen3-VL-32B]]
+      - [InternVL3.5, primary, [InternVL3.5-1B, InternVL3.5-2B, InternVL3.5-4B, InternVL3.5-8B, InternVL3.5-14B]]
+      - [Gemma 3, primary, [Gemma-3-4B, Gemma-3-12B, Gemma-3-27B]]
+      - [Qwen3.5, primary, [Qwen3.5-4B, Qwen3.5-9B, Qwen3.5-27B]]
+      - [Ministral 3, secondary, [Ministral-3-3B, Ministral-3-8B, Ministral-3-14B]]
+    further:
+      - [Qwen3.5-4B, Qwen3.5-122B-A10B]
+    medical:
+      - [Gemma-3-4B, MedGemma-1.5-4B]
+      - [Gemma-3-27B, MedGemma-27B]
+      - [InternVL3-8B, Lingshu-I-8B]
+  tests:
+    budget: 100
+    margin: 0.02
+
+  question_sets:
+    group_cap: 2
+    modalities:
+      cxr:
+        input_size: 512
+        findings:
+          cardiomegaly: {dataset: "vindr_cxr", source_label: "Cardiomegaly"}
+          pleural_effusion: {dataset: "vindr_cxr", source_label: "Pleural effusion"}
+          nodule_mass: {dataset: "vindr_cxr", source_label: "Nodule/Mass"}
+          pleural_thickening: {dataset: "vindr_cxr", source_label: "Pleural thickening", role: "untaught"}
+      mammo:
+        input_size: 1024
+        findings:
+          mass: {dataset: "vindr_mammo", source_label: "Mass"}
+          calcification: {dataset: "vindr_mammo", source_label: "Suspicious Calcification", role: "untaught"}
+      fundus:
+        input_size: 512
+        findings:
+          hard_exudates: {dataset: "ddr", source_label: "EX", kind: "lesion", negative_grades: [1]}
+          hemorrhages: {dataset: "ddr", source_label: "HE", kind: "lesion", negative_grades: [1]}
+          microaneurysms: {dataset: "ddr", source_label: "MA", kind: "lesion", negative_grades: [0]}
+          soft_exudates: {dataset: "ddr", source_label: "SE", kind: "lesion", negative_grades: [1], role: "untaught"}
+          referable_dr: {dataset: "ddr", source_label: "grade", kind: "grade", negative_grades: [0, 1], positive_grades: [2, 3, 4]}
+      derm:
+        input_size: 512
+        findings:
+          melanoma: {dataset: "isic2019", source_label: "MEL", kind: "class", positive_classes: ["MEL"]}
+          bcc: {dataset: "isic2019", source_label: "BCC", kind: "class", positive_classes: ["BCC"]}
+          malignant: {dataset: "isic2019", source_label: "malignant", kind: "class", positive_classes: ["MEL", "BCC", "AK", "SCC"]}
+          pigment_network: {dataset: "isic2019", source_label: "pigment_network", kind: "attribute"}
+          globules: {dataset: "isic2019", source_label: "globules", kind: "attribute", role: "untaught"}
+          milia_like_cyst: {dataset: "isic2019", source_label: "milia_like_cyst", kind: "attribute"}
+      histo:
+        input_size: 512
+        findings:
+          metastatic_tumor: {dataset: "pcam", source_label: "tumor", group_cap: 10, dev_dataset: "camelyon17", dev_group_cap: 10}
+          tumor_epithelium: {dataset: "nct_crc", source_label: "TUM"}
+          normal_mucosa: {dataset: "nct_crc", source_label: "NORM"}
+          lymphocytes: {dataset: "nct_crc", source_label: "LYM"}
+          cancer_stroma: {dataset: "nct_crc", source_label: "STR", role: "untaught"}
+      ct:
+        input_size: 512
+        findings:
+          intraparenchymal: {dataset: "bhsd", source_label: "intraparenchymal", positive_group_cap: 3}
+          subdural: {dataset: "bhsd", source_label: "subdural", positive_group_cap: 3}
+          subarachnoid: {dataset: "bhsd", source_label: "subarachnoid", positive_group_cap: 3}
+          intraventricular: {dataset: "bhsd", source_label: "intraventricular", positive_group_cap: 3, role: "untaught"}
+          lung_nodule: {dataset: "lidc", source_label: "nodule", positive_group_cap: 3}
+      mri:
+        input_size: 512
+        findings:
+          brain_tumor: {dataset: "brats2021", source_label: "tumor", kind: "tumor", group_cap: 2}
+          enhancing_tumor: {dataset: "brats2021", source_label: "enhancing", kind: "enhancing", group_cap: 2, role: "untaught"}
+          cspca: {dataset: "picai", source_label: "csPCa", group_cap: 2}
+      us:
+        input_size: 512
+        findings:
+          malignant_lesion: {dataset: "busbra", source_label: "malignant"}
+          lesion: {dataset: "busi", source_label: "lesion", positive_classes: ["benign", "malignant"], role: "untaught"}
+
+  datasets:
+    vindr_cxr:
+      labels_csv: "${datasets_root}/XRay/vindr-cxr1/vindr_cxr_master_list.csv"
+      boxes_csv: "${datasets_root}/XRay/vindr-cxr1/vindr_annotations.csv"
+      dicom_meta_csvs: ["${datasets_root}/XRay/vindr-cxr1/metadata/test_dicom_metadata.csv", "${datasets_root}/XRay/vindr-cxr1/metadata/train_dicom_metadata.csv"]
+      image_dir: "${datasets_root}/XRay/vindr-cxr1/preprocessed"
+      image_size: [512, 512]
+      eval_splits: ["test"]
+      partitions: ["eval", "dev"]
+    vindr_mammo:
+      findings_csv: "${datasets_root}/Mammo/VinDr-Mammo/finding_annotations.csv"
+      breast_csv: "${datasets_root}/Mammo/VinDr-Mammo/breast-level_annotations.csv"
+      image_dir: "${datasets_root}/Mammo/VinDr-Mammo/images"
+      image_size: [912, 1520]
+      eval_splits: ["test"]
+      partitions: ["eval", "dev"]
+      no_finding_label: "No Finding"
+      negative_birads: ["BI-RADS 1"]
+      other_finding_birads: ["BI-RADS 3", "BI-RADS 4", "BI-RADS 5"]
+    ddr:
+      grading_dir: "${datasets_root}/Fundus/DDR/DR_grading"
+      lesion_dir: "${datasets_root}/Fundus/DDR/lesion_segmentation"
+      image_dir: "${datasets_root}/Fundus/preprocessed512/ddr"
+      image_size: [512, 512]
+      splits: ["train", "valid", "test"]
+      lesion_label_dirs: [["train", "label"], ["valid", "segmentation label"], ["test", "label"]]
+      lesion_types: ["EX", "HE", "MA", "SE"]
+      eval_splits: ["valid", "test"]
+      partitions: ["eval", "dev"]
+    isic2019:
+      groundtruth_csv: "${datasets_root}/Derm/ISIC2019/ISIC_2019_Training_GroundTruth.csv"
+      metadata_csv: "${datasets_root}/Derm/ISIC2019/ISIC_2019_Training_Metadata.csv"
+      image_dir: "${datasets_root}/Derm/preprocessed512/isic2019"
+      lesion_mask_dir: "${datasets_root}/Derm/ISIC2018_Task1/ISIC2018_Task1_Training_GroundTruth"
+      attribute_mask_dir: "${datasets_root}/Derm/ISIC2018_Task2/ISIC2018_Task2_Training_GroundTruth_v3"
+      image_size: [512, 512]
+      image_extensions: [".jpg", ".png"]
+      downsampled_suffix: "_downsampled"
+      partitions: ["eval", "dev"]
+      attributes: ["pigment_network", "globules", "milia_like_cyst", "negative_network", "streaks"]
+    nct_crc:
+      eval_dir: "${datasets_root}/Histo/NCT-CRC-HE-100K/CRC-VAL-HE-7K"
+      dev_dir: "${datasets_root}/Histo/NCT-CRC-HE-100K/NCT-CRC-HE-100K"
+      image_size: [224, 224]
+      image_extensions: [".tif"]
+      background_class: "BACK"
+      partitions: ["eval", "dev"]
+    camelyon17:
+      dir: "${datasets_root}/Histo/Camelyon17-WILDS"
+      metadata_csv: "${datasets_root}/Histo/Camelyon17-WILDS/metadata.csv"
+      eval_centers: [1, 2]
+      image_size: [96, 96]
+      partitions: ["eval", "dev"]
+    bhsd:
+      dir: "${datasets_root}/CT/BHSD"
+      index_csv: "${datasets_root}/CT/BHSD/preprocess_index.csv"
+      label_values: [["epidural", 1], ["intraparenchymal", 2], ["intraventricular", 3], ["subarachnoid", 4], ["subdural", 5]]
+      max_positive_slices: 3
+      min_slice_distance: 2
+      partitions: ["eval", "dev"]
+    lidc:
+      dir: "${datasets_root}/CT/LIDC-IDRI"
+      index_csv: "${datasets_root}/CT/LIDC-IDRI/preprocess_index.csv"
+      lung_slice_min_mm2: 1000
+      table_area_ratio: 0.5
+      partitions: ["eval", "dev"]
+    brats2021:
+      dir: "${datasets_root}/MRI/BraTS2021"
+      index_csv: "${datasets_root}/MRI/BraTS2021/preprocess_index.csv"
+      file_regex: "^(?P<subject>BraTS2021_[0-9]+)_(?P<sequence>flair|t1ce|seg)\\.nii\\.gz$"
+      tumor_labels: [1, 2, 4]
+      enhancing_label: 4
+      tumor_min_fraction: 0.01
+      enhancing_min_fraction: 0.002
+      partitions: ["eval", "dev"]
+    picai:
+      dir: "${datasets_root}/MRI/PI-CAI/picai_public"
+      index_csv: "${datasets_root}/MRI/PI-CAI/picai_public/preprocess_index.csv"
+      marksheet: "${datasets_root}/MRI/PI-CAI/picai_labels/clinical_information/marksheet.csv"
+      lesion_dirs: ["${datasets_root}/MRI/PI-CAI/picai_labels/csPCa_lesion_delineations/human_expert/resampled", "${datasets_root}/MRI/PI-CAI/picai_labels/csPCa_lesion_delineations/human_expert/Pooch25"]
+      gland_dir: "${datasets_root}/MRI/PI-CAI/picai_labels/anatomical_delineations/whole_gland/AI/Bosma22b"
+      file_regex: "^(?P<patient>[0-9]+)_(?P<study>[0-9]+)_t2w\\.nii\\.gz$"
+      patient_column: "patient_id"
+      study_column: "study_id"
+      label_column: "case_csPCa"
+      center_column: "center"
+      positive_value: "YES"
+      negative_value: "NO"
+      main_center: "RUMC"
+      crop_factor: 2.0
+      partitions: ["eval", "dev"]
+    busbra:
+      dir: "${datasets_root}/Ultrasound/BUS-BRA"
+      index_csv: "${datasets_root}/Ultrasound/BUS-BRA/preprocess_index.csv"
+      metadata_csv: "${datasets_root}/Ultrasound/BUS-BRA/bus_data.csv"
+      id_column: "ID"
+      pathology_column: "Pathology"
+      malignant_value: "malignant"
+      patient_regex: "^bus_([0-9]+)-"
+      image_size: [512, 512]
+      partitions: ["eval", "dev"]
+
+  render:
+    shard_size: 500
+    reference_model: Qwen3-VL-2B
+    modes:
+      - [vindr_cxr, direct]
+      - [vindr_mammo, pad]
+      - [ddr, direct]
+      - [isic2019, direct]
+      - [pcam, direct_bicubic]
+      - [nct_crc, direct_bicubic]
+      - [bhsd, direct]
+      - [lidc, direct]
+      - [brats2021, direct]
+      - [picai, direct]
+      - [busbra, direct]
+      - [busi, direct]
+      - [taix, direct]
+      - [padchest, direct]
+      - [chestxdet, direct]
+      - [cbis_ddsm, pad]
+      - [cmmd, pad]
+      - [cq500, direct]
+      - [breast, direct]
+      - [aptos, direct]
+      - [messidor2, direct]
+      - [idrid, direct]
+      - [derm7pt, direct]
+      - [ddi, direct]
+      - [fitzpatrick17k, direct]
+      - [padufes, direct]
+      - [camelyon17, direct_bicubic]
+
+  dev:
+    seeds: [0, 1, 2]
+    e11_backbone: Qwen3.5-4B
+    all_per_class: 2000
+    variants:
+      - [main, 100, 2000, false]
+      - [n25, 25, 2000, false]
+      - [n400, 400, 2000, false]
+      - [nall, all, 2000, false]
+      - [pool500, 100, 500, false]
+      - [pool8000, 100, 8000, false]
+      - [natural, 100, 2000, true]
